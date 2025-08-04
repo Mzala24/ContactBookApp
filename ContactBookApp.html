@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple app to manage your contacts">
+    <meta name="keywords" content="API, Contact Book App, JavaScript bignner projects" />
+    <meta name="author" content="Mzala24_Dev">
+   <title>📇 Mzala's Contact Book</title>
+    <link rel="stylesheet" href="contactBook.css">
+    <link rel="icon" href="images/icon.png">
+</head>
+
+<body>
+
+    <button type="button" id="toggleMode" class="btn">🌓 Dark Mode</button>
+    <div class="container">
+        
+
+    <header class="header">
+        <h1>📇 Contact Book</h1>
+        <p>📱 <b>Easily manage</b> your contacts with our API powered app.</p>
+    </header>
+
+    <main class="content" onload="">
+        <div class="content">
+            <!--API Setup page -->
+            <section id="setupPage" class="page active">
+                <div class="api-setup">
+                    <h3>🔑 API Setup Required: </h3>
+                    <p>Please enter your API key to use the app. If you do not have one use
+                        <b>appacademy@itvarsity.org</b>
+                    </p>
+                </div>
+                <div class="form-group">
+                    <label for="apiKeyInput">Enter your API Key (Email Address)</label>
+                    <input type="email" id="apiKeyInput" placeholder="your-email@example.com">
+                </div>
+
+                <button class="btn" onclick="setApiKey()">🚀 Start using Contact Book</button>
+            </section>
+
+            <!-- Main Contacts Page -->
+            <section id="contactsPage" class="page">
+                <div style="display: flex; justify-content: space-between;
+                    align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px">
+                    <h2>Your Contacts</h2>
+                    <div>
+                        <button class="btn btn-secondary" onclick="refreshContacts()">🔁 Refresh</button>
+                        <button class="btn btn-success" onclick="showAddContacts()">➕ Add Contact</button>
+                    </div>
+                </div>
+
+                <div id="contactsList">
+                    <div class="loading">Loading contacts...</div>
+                </div>
+            </section>
+
+            <!-- Add Contact Page -->
+            <section id="addContactPage" class="page">
+                <button class="btn btn-secondary back-btn" onclick="showContacts()">← Back to Contacts</button>
+
+                <h2>Add New Contact</h2>
+
+                <form id="addContactForm" onsubmit="addContact(event)">
+                    <fieldset class="form-group">
+                        <caption>Please fill in the form below with your personal information: </caption>
+                
+                        <label for="firstName">First Name:</label>
+                        <input type="text" id="firstName" name="firstname" required>
+                
+                
+                        <label for="lastName">Last Name:</label>
+                        <input type="text" id="lastName" name="lastname" required>
+                
+                
+                        <label for="mobile">Mobile Number:</label>
+                        <input type="tel" id="mobile" name="mobile" required>
+                
+                
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" name="email" required>
+                
+                        <label for="avatar">Profile Picture (Optional):</label>
+                        <input type="file" id="avatar" name="avatar" accept="image/*">
+                
+                    </fieldset>
+                
+                    <button type="submit" class="btn btn-success">💾 Save Contact</button>
+                    <button type="button" class="btn btn-secondary" onclick="showContacts()">Cancel</button>
+                </form>
+            </section>
+
+            <!-- Edit Contact Page -->
+            <section id="editContactPage" class="page">
+                <button class="btn btn-secondary back-btn" onclick="showContacts()">← Back to Contacts</button>
+
+                <h2>Edit Contact</h2>
+
+                <div id="editAvatarImage" style="text-align: center; margin-bottom: 20px;"></div>
+
+                <form id="editContactForm" onsubmit="updateContact(event)">
+                    <input type="hidden" id="editContactId">
+                
+                    <fieldset class="form-group">
+                        <caption>Please fill in the form below with your personal information: </caption>
+                
+                        <label for="editFirstName">First Name:</label>
+                        <input type="text" id="editFirstName" name="firstname" required>
+                
+                        <label for="editLastName">Last Name:</label>
+                        <input type="text" id="editLastName" name="lastname" required>
+                
+                        <label for="editMobile">Mobile Number:</label>
+                        <input type="tel" id="editMobile" name="mobile" required>
+                
+                        <label for="editEmail">Email Address:</label>
+                        <input type="email" id="editEmail" name="email" required>
+                
+                        <label for="editAvatar">Profile Picture (Optional):</label>
+                        <input type="file" id="editAvatar" name="avatar" accept="image/*">
+                
+                    </fieldset>
+                
+                    <button type="submit" class="btn btn-success">💾 Update Contact</button>
+                    <button type="button" class="btn btn-secondary" onclick="showContacts()">Cancel</button>
+                </form>
+            </section>
+
+            <!-- About Me Page -->
+<section id="aboutMepage" class="page">
+    <h3>About Me</h3>
+    <br>
+    <p>
+      Hi, I’m Thabani Makhaye, also known as Mzala — a passionate and driven full stack developer 
+      with a strong foundation in HTML, CSS, JavaScript, and Python. I hold additional certifications 
+      in cybersecurity, food safety, SolidWorks, and web development. I’m focused on building useful, 
+      responsive, and accessible web applications while continuously learning and growing my skills. 
+    </p>
+</section>
+
+        </div>
+    </main>
+    
+    </div>
+
+    <footer class="footer">
+        <h3>Contact Me</h3>
+    
+        <button class="btn">📧 <a href="mailto:thabaniabel35@gmail.com">Email</a></button>
+        <button class="btn">📱 <a href="tel:0818308194">Mobile Number</a></button>
+        <button class="btn">🔗 <a
+                href="https://www.linkedin.com/in/thabani-makhaye-169118233?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BoTWjv022RLiUGhuPJoNp4Q%3D%3D"
+                target="_blank">LinkedIn</a></button>
+        <button class="btn" onclick="showAboutMe()">👨‍💻 About Me</button>
+    
+    
+        <p>&copy; 2025 Mzala24_Dev. All right reserved.</p>
+    </footer>
+
+    <script src="ContactBook.js"></script>
+</body>
+
+</html>
