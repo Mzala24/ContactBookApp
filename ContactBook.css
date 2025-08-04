@@ -226,6 +226,14 @@ footer p {
   width: 100%;
 }
 
+.footerBtn{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 footer a {
   text-decoration: none;
   cursor: pointer;
